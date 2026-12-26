@@ -101,7 +101,7 @@ The real Interview task presents 4 connected questions in one sitting with zero 
 - ...
 ```
 
-`My Score Explained` is session-level, covering all 4 questions together — it states the confirmed 5/5 verdict directly and names the rubric criteria (from `references/reference-ets-task-specs.md`) the session satisfies, quoting the exact phrase or sentence from the polished responses that demonstrates each one. It is never a gap analysis and never invents a flaw. The automation only recognizes explicit `Q1`–`Q4` labels for interview uploads — it will not guess question boundaries from unlabeled text.
+`My Score Explained` is session-level, covering all 4 questions together — it states the confirmed 5/5 verdict directly and names the rubric criteria (from `references/reference-ets-task-specs.md`) the session satisfies, quoting the exact phrase or sentence from the polished responses that demonstrates each one. It is never a gap analysis and never invents a flaw. The automation only recognizes explicit `Q1`–`Q4` labels for interview uploads — each question must include both its prompt and its polished response. An incomplete session stays in `incoming/interview/` for correction and the job reports an error.
 
 ## Special format for Listen and Repeat
 

@@ -35,7 +35,7 @@ For both folders, any label you don't include is simply left blank (`...`) in th
 3. `Chunking & Memory Strategy` (becomes **My Chunking & Memory Strategy**)
 4. `Pronunciation Focus` (becomes **My Pronunciation Focus**; `Difficulty Notes` is also recognized for backward compatibility)
 
-One `Set Map` row per sentence is the whole point of the format — it is what lets you re-diagnose a set weeks later instead of re-reading a pooled list of chunks. Leave a field out and it archives as a blank skeleton you can fill in by hand later. The terminology comes from [`references/reference-course-listen-repeat-lessons.md`](../../references/reference-course-listen-repeat-lessons.md), and the AI's copy block in [`SKILL.md`](https://github.com/ariel-lee-1023/toefl-2026-writing-speaking/blob/main/SKILL.md) already emits all four labels in this order.
+One `Set Map` row per sentence is the whole point of the format — it is what lets you re-diagnose a set weeks later instead of re-reading a pooled list of chunks. Leave a field out and it archives as a blank skeleton you can fill in by hand later. The terminology comes from [`references/reference-course-listen-repeat-lessons.md`](../../references/reference-course-listen-repeat-lessons.md), and the AI's copy block in [`SKILL.md`](../../SKILL.md) already emits all four labels in this order.
 
 `interview/` is different again — see the dedicated section below.
 
@@ -68,7 +68,7 @@ The real Take an Interview task asks 4 connected questions back-to-back in one s
 ...
 ```
 
-`My Score Explained` is session-level (one shared explanation for the whole session, not per-question) — it states the confirmed 5/5 verdict directly and names the rubric criteria (from `references/reference-ets-task-specs.md`) the session satisfies across all 4 answers, quoting the exact phrase that demonstrates each one; it is never a gap analysis. (`Diagnosis`/`My Diagnosis` is still recognized as an input label for backward compatibility, but always renders under **My Score Explained**.) The automation only recognizes explicit `Q1`–`Q4` labels for interview — it does not auto-guess question boundaries from unlabeled pasted text, so an unlabeled interview upload will archive with empty (`...`) fields. Always use the labeled copy block the AI gives you after a full session (see the main [`SKILL.md`](https://github.com/ariel-lee-1023/toefl-2026-writing-speaking/blob/main/SKILL.md)), or label it yourself by hand.
+`My Score Explained` is session-level (one shared explanation for the whole session, not per-question) — it states the confirmed 5/5 verdict directly and names the rubric criteria (from `references/reference-ets-task-specs.md`) the session satisfies across all 4 answers, quoting the exact phrase that demonstrates each one; it is never a gap analysis. (`Diagnosis`/`My Diagnosis` is still recognized as an input label for backward compatibility, but always renders under **My Score Explained**.) The automation requires a nonempty prompt and polished response for each question from `Q1` through `Q4`. If a field is missing or contains only a placeholder, the job stops, reports which labels need attention and leaves the input in place. No empty interview is archived. Correct the labels or complete the answers, then push again. Always use the labeled copy block the AI gives you after a full session (see the main [`SKILL.md`](../../SKILL.md)), or label it yourself by hand.
 
 ## Manual alternative
 

@@ -539,11 +539,6 @@ function processFile(taskType, filePath, usedIndices) {
       prompt: detected[`q${q}_prompt`] || "",
       polishedResponse: detected[`q${q}_polishedResponse`] || "",
     }));
-    // No automatic guessing when Q1..Q4 labels are missing — v1.0 does not
-    // attempt to split or classify raw pasted text. The user is expected to
-    // paste the copy-ready block from SKILL.md (which already carries the
-    // Q1..Q4 labels), so an unlabeled upload archives as an empty skeleton
-    // (all fields "...") rather than a guessed, possibly-wrong split.
     sections = { qa, scoreExplained: detected.scoreExplained };
     // Prefer the host AI's explicit Title field — Interview's Q1 Prompt is
     // often interviewer small talk ("Thank you for your participation...")
@@ -572,6 +567,20 @@ function processFile(taskType, filePath, usedIndices) {
   // field before rendering, so they never get baked into the archived file.
   sections = stripCiteMarkersFromSections(sections);
 
+  // A partial interview cannot be reconstructed from the output template.
+  // Validate the final fields before allocating a number or touching the input.
+  if (taskType === "interview") {
+    const missing = [];
+    sections.qa.forEach(({ prompt, polishedResponse }, index) => {
+      for (const [label, value] of [["Prompt", prompt], ["My Polished Response", polishedResponse]]) {
+        if (!/[\p{L}\p{N}]/u.test(value)) missing.push(`Q${index + 1} ${label}`);
+      }
+    });
+    if (missing.length) {
+      throw new Error(`Interview retained in incoming. Missing or empty: ${missing.join(", ")}`);
+    }
+  }
+
   const slug = slugify(slugSource, baseName || "untitled");
   const title = titleCase(slug);
   const promptLabel = taskType === "academic-discussion" ? "Prompt (including both student posts)" : "Prompt";
@@ -589,7 +598,10 @@ function processFile(taskType, filePath, usedIndices) {
   const idx = nextIndex(taskType, usedIndices);
   const num = String(idx).padStart(3, "0");
   const outPath = path.join(ARCHIVE_ROOT, taskType, `${num}-${slug}.md`);
-  fs.writeFileSync(outPath, content, "utf8");
+  fs.writeFileSync(outPath, content, { encoding: "utf8", flag: "wx" });
+  if (fs.readFileSync(outPath, "utf8") !== content || fs.readFileSync(filePath, "utf8") !== raw) {
+    throw new Error("Archive verification failed or input changed. Review both files before retrying.");
+  }
   fs.unlinkSync(filePath);
   return outPath;
 }
@@ -617,4 +629,9 @@ function main() {
   }
 }
 
-main();
+try {
+  main();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+}
